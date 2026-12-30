@@ -335,14 +335,16 @@ make start                                        # build the image, start Trino
 
 | Command | Effect |
 | --- | --- |
-| `make start` | Builds the image on `TRINO_IMAGE` from `.env`, starts Trino, waits until every catalog of `catalog/` is listed |
+| `make start` | Does every needed step in order: checks `.env` and Docker, builds the workbench image when `.env` names it and it does not exist, starts Trino, waits until every catalog of `catalog/` is listed, then runs `make check` |
 | `make start WORKERS=2` | The same with two workers on the same image |
 | `make validate CATALOG=zendesk TABLE=zendesk.tickets` | Runs read-only checks on a running catalog and writes `research/cdata/validation/<catalog>.md` |
 | `make catalog SOURCE=<id>` | Writes `catalog/<id>.properties` for a driver of the registry and prints the lines to add to `.env` |
 | `make registry` | Regenerates `research/cdata/inventory.md` from the registry |
 | `make dev` | Rebuilds the Web UI, server and `cdata` plugin jars from this checkout, layers them on `BASE_IMAGE`, and starts Trino on the result. Use it to get the current SQL workbench into the local image |
+| `make image` | Only the build step of `make dev`. One build at a time. The new image is started once, and replaces the old one only when it starts |
+| `make check` | Checks a running stack at any time: container, Web UI, SQL workbench, and one read-only `SHOW SCHEMAS` per catalog of `catalog/` |
 | `make logs` | Follows the Trino log |
-| `make stop` | Stops and removes the containers |
+| `make down` (or `make stop`) | Stops and removes the coordinator, the workers and the network. Images and `.env` stay |
 
 Then open:
 

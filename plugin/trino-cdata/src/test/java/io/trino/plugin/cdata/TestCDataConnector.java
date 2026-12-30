@@ -115,7 +115,7 @@ final class TestCDataConnector
                         "Score" DECIMAL(10, 2),
                         "Rating" DOUBLE PRECISION,
                         "DueDate" DATE,
-                        "CreatedAt" TIMESTAMP(3),
+                        "CreatedAt" TIMESTAMP(6),
                         "Attachment" VARBINARY(100),
                         "Custom Field" VARCHAR(50),
                         "Payload" JSON)
@@ -123,7 +123,7 @@ final class TestCDataConnector
             statement.execute(
                     """
                     INSERT INTO "Zendesk"."Tickets" VALUES
-                        (1, 'Printer on fire', 'open', TRUE, 3, 12.50, 4.5, DATE '2024-03-01', TIMESTAMP '2024-02-01 10:15:30.123', X'CAFE', 'red', JSON '{"a": 1}'),
+                        (1, 'Printer on fire', 'open', TRUE, 3, 12.50, 4.5, DATE '2024-03-01', TIMESTAMP '2024-02-01 10:15:30.123456', X'CAFE', 'red', JSON '{"a": 1}'),
                         (2, 'Password reset', 'open', FALSE, 0, 0.00, 1.0, DATE '2024-03-02', TIMESTAMP '2024-02-02 00:00:00.000', NULL, 'blue', NULL),
                         (3, 'Invoice question', 'solved', TRUE, 1, 99.99, NULL, NULL, TIMESTAMP '2024-02-03 23:59:59.999', NULL, NULL, NULL),
                         (4, 'Upper case status', 'OPEN', TRUE, 7, 1.25, 2.0, DATE '2024-03-04', TIMESTAMP '2024-02-04 12:00:00.000', NULL, NULL, NULL),
@@ -160,7 +160,7 @@ final class TestCDataConnector
                             ('score', 'decimal(10,2)'),
                             ('rating', 'double'),
                             ('duedate', 'date'),
-                            ('createdat', 'timestamp(3)'),
+                            ('createdat', 'timestamp(6)'),
                             ('attachment', 'varbinary'),
                             ('custom field', 'varchar')
                         """);
@@ -184,7 +184,7 @@ final class TestCDataConnector
                         """
                         VALUES
                             (BIGINT '1', VARCHAR 'Printer on fire', VARCHAR 'open', true, 3, CAST(12.50 AS decimal(10, 2)), DOUBLE '4.5',
-                                DATE '2024-03-01', TIMESTAMP '2024-02-01 10:15:30.123', X'CAFE', VARCHAR 'red'),
+                                DATE '2024-03-01', TIMESTAMP '2024-02-01 10:15:30.123456', X'CAFE', VARCHAR 'red'),
                             (BIGINT '5', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL)
                         """);
         assertThat(query("SELECT count(*) FROM tickets WHERE status IS NULL")).matches("VALUES BIGINT '1'");

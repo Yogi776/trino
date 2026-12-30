@@ -213,7 +213,7 @@ visible in the driver log (`Logfile` and `Verbosity` connection properties).
 | `VARCHAR`, `NVARCHAR`, `LONGVARCHAR`, `LONGNVARCHAR`, `CLOB`, `NCLOB` | `VARCHAR` (unbounded, the declared length is not enforced by the source) |
 | `BINARY`, `VARBINARY`, `LONGVARBINARY`, `BLOB` | `VARBINARY` |
 | `DATE` | `DATE` |
-| `TIMESTAMP` | `TIMESTAMP(3)` |
+| `TIMESTAMP` | `TIMESTAMP(6)` |
 
 Anything else (`TIME`, arrays, decimals wider than 38 digits, ...) is hidden, or read as `VARCHAR`
 with `unsupported-type-handling=CONVERT_TO_VARCHAR`. JSON documents are reported by CData drivers

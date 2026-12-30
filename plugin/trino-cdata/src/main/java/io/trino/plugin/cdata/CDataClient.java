@@ -67,7 +67,7 @@ import static io.trino.spi.StandardErrorCode.NOT_SUPPORTED;
 import static io.trino.spi.type.DateType.DATE;
 import static io.trino.spi.type.DecimalType.createDecimalType;
 import static io.trino.spi.type.Decimals.MAX_PRECISION;
-import static io.trino.spi.type.TimestampType.TIMESTAMP_MILLIS;
+import static io.trino.spi.type.TimestampType.TIMESTAMP_MICROS;
 import static io.trino.spi.type.VarcharType.MAX_LENGTH;
 import static io.trino.spi.type.VarcharType.createUnboundedVarcharType;
 import static java.lang.Math.toIntExact;
@@ -143,7 +143,8 @@ public class CDataClient
             case Types.BINARY, Types.VARBINARY, Types.LONGVARBINARY, Types.BLOB -> Optional.of(varbinaryColumnMapping());
             // Temporal predicates are not pushed down, the driver renders date-time values in the time zone of the machine
             case Types.DATE -> Optional.of(ColumnMapping.longMapping(DATE, dateReadFunction(), dateWriteFunctionUsingLocalDate(), DISABLE_PUSHDOWN));
-            case Types.TIMESTAMP -> Optional.of(ColumnMapping.longMapping(TIMESTAMP_MILLIS, timestampReadFunction(), timestampWriteFunction(TIMESTAMP_MILLIS), DISABLE_PUSHDOWN));
+            // Microseconds, since a source can keep more than milliseconds (Databricks does) and a finer value cannot be read into a coarser type
+            case Types.TIMESTAMP -> Optional.of(ColumnMapping.longMapping(TIMESTAMP_MICROS, timestampReadFunction(), timestampWriteFunction(TIMESTAMP_MICROS), DISABLE_PUSHDOWN));
             default -> Optional.empty();
         };
         if (mapping.isPresent()) {
@@ -183,7 +184,7 @@ public class CDataClient
 
     private static LongReadFunction timestampReadFunction()
     {
-        return (resultSet, columnIndex) -> toTrinoTimestamp(TIMESTAMP_MILLIS, resultSet.getTimestamp(columnIndex).toLocalDateTime());
+        return (resultSet, columnIndex) -> toTrinoTimestamp(TIMESTAMP_MICROS, resultSet.getTimestamp(columnIndex).toLocalDateTime());
     }
 
     @Override
